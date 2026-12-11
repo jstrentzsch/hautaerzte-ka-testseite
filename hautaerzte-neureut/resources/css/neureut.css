@@ -1,0 +1,95 @@
+/* Farbschema "neureut" - automatisch erzeugt mit tools/farbschema.mjs, nicht von Hand aendern.
+   Farben und Pfade: src/daten/neureut/gestaltung.json, eigene Regeln: src/daten/neureut/gestaltung.css.
+   Jede Regel wiederholt eine Regel des Hauptkonzepts (Datei:Zeile im Kommentar) mit der Farbe des Standorts. */
+:root { --akzent: #17a7b8; --flaeche: #17a7b8; --dunkel: #13818d; --akzent-2: #ff8c62; }
+
+/* --- aus redaxo-demo.css --- */
+/* 39 */ li::marker { color: #17a7b8; }
+
+/* --- aus hautaerzte.css --- */
+/* 99 */ .anchor-link:hover, .anchor-link:focus { background: #17a7b8; }
+/* 100 */ .anchor-link:hover, .anchor-link:focus { border-color: #17a7b8; }
+/* 246 */ .header-nav .collapse { background: #17a7b8; }
+/* 262 */ :is(.header-nav.active, .header-nav:target) .collapse { background: #17a7b8; }
+/* 275 */ .header-nav.show { background-color: rgba(23, 167, 184,0.97); }
+/* 396 */ .device-menu { background-color: #17a7b8; }
+/* 412 */ .device-menu.open span { background: #17a7b8; }
+/* 517 */ #bettinger .fixed-sidemenu { background-color: #17a7b8; }
+/* 650 */ .imprint a { color: #17a7b8; }
+/* 668 */ #bettinger h1.orange, #bettinger h3.orange, #bettinger .col-md-6.bereich div.orange p, .orange { color: #17a7b8; }
+/* 789 */ #bettinger a, #bettinger a p { color: #17a7b8; }
+/* 810 */ .orange-background { background-color: #17a7b8; }
+/* 1034 */ #bettinger .accordion h2 { color: #17a7b8; }
+/* 1266 */ #bettinger a.popopen.vorschau, #bettinger a.popopen.popup { background-image: url(/hautaerzte-neureut/media/neureut/plus.svg); }
+/* 1368 */ .splidetwo .pic p { color: #17a7b8 !important; }
+/* 1609 */ .yform .col-md-6 button { border: 1px solid #17a7b8; }
+/* 1611 */ .yform .col-md-6 button { color: #17a7b8; }
+/* 1618 */ .yform .col-md-6 button:hover { background: #17a7b8; }
+/* 1777 */ .radio input + i:after, .checkbox input + i:after { background: #17a7b8; }
+/* 1857 */ .footercon { background: #17a7b8; }
+/* 1894 */ .footercon .footerlogo { background-image: url(/hautaerzte-neureut/media/neureut/logo-weiss.png); }
+/* 1975 */ .card .card-body h2 { color: #17a7b8 !important; }
+/* 2013 */ .slick-next { background: url(/hautaerzte-neureut/media/neureut/pfeil.svg); }
+/* 2019 */ .slick-prev { background: url(/hautaerzte-neureut/media/neureut/pfeil.svg); }
+/* 2025 */ .bet-pfeil { background: url(/hautaerzte-neureut/media/neureut/pfeil.svg); }
+/* 2188 */ label span svg * { fill: #17a7b8; }
+/* 2393 */ .termin-button { background-color: #17a7b8; }
+
+/* --- aus overrides.css --- */
+/* 37 */ .zwei-klick-start { background: #13818d; }
+/* 72 */ .close-popup { background: #17a7b8; }
+/* 74 */ .close-popup:hover { background: #13818d; }
+/* 89 */ #bettinger .akzent { color: #17a7b8; }
+/* 132 */ html:not(.js) #bettinger .einbettung-rahmen .einbettung-wahl a { background: #13818d; }
+/* 136 */ @media (max-width: 699px) { #bettinger .einbettung-samedi .einbettung-wahl a { background: #13818d; } }
+
+/* ===== eigene Regeln des Standorts (src/daten/neureut/gestaltung.css) ===== */
+/* Eigene Regeln des Standorts Neureut. tools/farbschema.mjs haengt sie an das erzeugte Farbschema an
+   (public/resources/css/neureut.css). Farben: var(--akzent), var(--flaeche), var(--dunkel), var(--akzent-2). */
+
+/* Zweite Hervorhebungsfarbe des Originals (Lachs) */
+#bettinger .akzent-2 { color: var(--akzent-2); }
+
+/* Sprungmarken der Startseite (#aktuelles, #leistungen, #sprechzeiten, #kontakt) nicht unter der festen Kopfleiste */
+.anchor { scroll-margin-top: 130px; }
+/* Unter 992 px steht die Standortauswahl als feste Leiste tiefer (bis 225 px vom oberen Rand) */
+@media (max-width: 991px) { .anchor { scroll-margin-top: 200px; } }
+
+/* Fuss: Oeffnungszeiten je Tag in einer Zeile (die Zeitangaben sind laenger als an den anderen Standorten;
+   die Zellen sind im Hauptkonzept inline-block und wuerden sonst umbrechen) */
+#bettinger .footercon .inhalt table tr { white-space: nowrap; }
+#bettinger .footercon .inhalt table td + td + td { padding-left: 12px; }
+@media (max-width: 359px) { #bettinger .footercon .inhalt table tr { white-space: normal; } }
+
+/* Termin-Knopf der Startseite: Auf breiten Bildschirmen laege er im Hauptkonzept oben rechts (top: 150px) und damit
+   ueber den Gesichtern der Teamfotos im Bildwechsel. Er sitzt deshalb unten rechts im Bild:
+   - am liebsten vollstaendig sichtbar am unteren Rand des ersten Bildschirms (100vh - 250px),
+   - nie hoeher als 45 % der Bildhoehe (darueber sind in allen vier Startbildern Gesichter),
+   - nie tiefer als 100 px ueber der unteren Bildkante.
+   Das Bild beginnt 145 px unter dem Seitenanfang; Bildhoehe = Breite / 1,886 (Seitenverhaeltnis der Startbilder),
+   hoechstens 840 px (max_hoehe des Bildwechsels). Unter 1200 px steht er schon im Hauptkonzept tiefer (top: 600px). */
+@media (min-width: 1200px) {
+  .termin-button {
+    --bildhoehe: min(840px, (100vw - 60px) / 1.886);
+    top: clamp(145px + 0.45 * var(--bildhoehe), 100vh - 250px, 45px + var(--bildhoehe));
+  }
+}
+
+/* Kachel in Akzentfarbe: Untertitel weiss wie der uebrige Text */
+#bettinger .orange-background h3.grey { color: #fff; }
+
+/* Text mit Bild: neben langem Text steht das Bild oben neben der Ueberschrift, nicht in der Mitte der Textspalte */
+.text-bild-modul .position-modul .bildpad { align-self: flex-start; }
+
+/* Fuss unter 1200 px: Das Hauptkonzept haelt ueber "Impressum / Datenschutz" 400 px fuer die Siegel frei
+   (jameda, Proktologie). Neureut zeigt keine Siegel, der Leerraum entfaellt. */
+@media (max-width: 1199px) { .footercon .col-md-4.imprint { padding-top: 60px; } }
+
+/* Tastatur-Fokus: Im Hauptkonzept unterdrueckt hautaerzte.css jeden Fokusrahmen (a:focus { outline: none !important }),
+   damit greift auch overrides.css (blauer Rahmen) nicht. Fuer Neureut ein dunkles Petrol, das auf Weiss, Hellgrau und
+   Tuerkis mindestens 3:1 Kontrast hat (Weiss oder Tuerkis wuerden auf der jeweils anderen Flaeche verschwinden). */
+a:focus-visible, button:focus-visible, label:focus-visible, summary:focus-visible { outline: 3px solid #0b3d44 !important; outline-offset: 2px; }
+
+/* Lange Adressen im Text (z. B. Datenschutzerklaerung) auf schmalen Bildschirmen umbrechen; der Inhaltsbereich
+   schneidet seitlich ab (overflow: hidden), sonst waere der Rest der Adresse nicht zu sehen. */
+article.mtb a { overflow-wrap: anywhere; }

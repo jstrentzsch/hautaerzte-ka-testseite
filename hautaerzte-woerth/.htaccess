@@ -1,0 +1,45 @@
+# woerth - automatisch erzeugt (tools/htaccess.mjs aus tools/weiterleitungen.mjs), nicht von Hand aendern
+AddDefaultCharset UTF-8
+ErrorDocument 404 /hautaerzte-woerth/404.html
+Options -Indexes
+DirectorySlash Off
+AddType video/mp4 .mp4
+
+RewriteEngine On
+RewriteBase /hautaerzte-woerth/
+
+# Testseite: nicht in Suchmaschinen
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# Verzeichnis ohne Schraegstrich -> Startseite
+RewriteRule ^$ index.html [L]
+
+# --- 301-Weiterleitungen (REDIRECTS.md) ---
+RewriteRule ^dermatologie$ /hautaerzte-woerth/dermatologie/allgemeine-dermatologie [R=301,L]
+RewriteRule ^aesthetik$ /hautaerzte-woerth/aesthetik/team [R=301,L]
+
+# --- Trailing-Slash entfernen (kanonische URLs ohne Slash, wie im Original) ---
+RewriteCond %{DOCUMENT_ROOT}/hautaerzte-woerth/$1.html -f
+RewriteRule ^(.+)/$ /hautaerzte-woerth/$1 [R=301,L]
+
+# --- direkte .html-Aufrufe auf kanonische URL umleiten (NE: der Pfad stammt kodiert aus der Anfrage,
+#     ohne NE wuerde z. B. %C3%A4 in einer Adresse mit Umlaut zu %25C3%25A4) ---
+RewriteCond %{THE_REQUEST} \s/hautaerzte-woerth/([^\s?]+)\.html[\s?]
+RewriteRule ^ /hautaerzte-woerth/%1 [R=301,NE,L]
+
+# --- kanonische URLs ohne Endung aus .html-Dateien ausliefern ---
+RewriteCond %{REQUEST_URI} !\.html$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 365 days"
+</IfModule>

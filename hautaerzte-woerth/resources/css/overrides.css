@@ -1,0 +1,137 @@
+/* Ergaenzungen zum Original-CSS (DECISIONS D9). Nur was durch den Wegfall von
+   jQuery/Slick/Cookie-Banner noetig ist, plus Barrierefreiheit. */
+
+/* --- Ohne JavaScript --- */
+html:not(.js) .accordion .accordion__content { opacity: 1; max-height: none; margin-top: 50px; }
+html:not(.js) .header-nav .dropdown-menu { display: block !important; }
+.menue-schliessen { display: none; }
+.header-nav:target .menue-schliessen, html:not(.js) .header-nav:target .menue-schliessen {
+  display: block; position: fixed; top: 20px; right: 20px; width: 44px; height: 44px; z-index: 20;
+}
+.header-nav:target .menue-schliessen::before { content: "\00d7"; color: #fff; font-size: 44px; line-height: 44px; }
+.js .header-nav:target .menue-schliessen { display: none; }
+
+/* --- Slick-Ersatz: horizontale Leisten mit Scroll-Snap. Die Slides behalten die Klasse
+   .slick-slide (Karten-Optik aus hautaerzte.css); slick.css blendet sie sonst ohne .slick-initialized aus. --- */
+.news-leiste, .slickinner, .slickinnerinner, .slickinnerinnertext, .slickfull.bildleiste {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; margin: 0 -15px 40px;
+}
+.slickfull.bildleiste { margin: 0; }
+:is(.news-leiste, .slickinner, .slickinnerinner, .slickinnerinnertext, .slickfull) > .slick-slide { display: block; float: none; }
+.news-leiste > div, .slickinnerinner > div { flex: 0 0 min(344px, 85%); scroll-snap-align: start; }
+.slickinner > div, .slickinnerinnertext > div, .slickfull.bildleiste > div { flex: 0 0 calc(100% - 30px); scroll-snap-align: start; }
+.slickfull.bildleiste > div { flex-basis: 100%; }
+.news-eintrag { position: relative; }
+
+/* --- Hinweis-Popups ("Neu!") schliessen ohne JS --- */
+.hinweis-zu:checked + .popup-window-multi { display: none !important; }
+.popup-window-multi { display: flex; overflow-y: auto; }
+.popup-window-multi .close-popup { cursor: pointer; }
+
+/* --- Zwei-Klick-Einbettungen --- */
+.zwei-klick { position: relative; background: #f2f2f2; }
+.zwei-klick > img { width: 100%; display: block; opacity: .5; }
+.zwei-klick-hinweis { padding: 20px; font-size: 15px; }
+.zwei-klick > img + .zwei-klick-hinweis { position: absolute; inset: auto 0 0 0; background: rgba(255,255,255,.92); margin: 0; }
+.zwei-klick-start { display: inline-block; margin: 10px 10px 0 0; padding: 8px 18px; border: 0; background: #c94f00; color: #fff; cursor: pointer; }
+.zwei-klick-hinweis a { display: inline-block; margin-top: 10px; }
+.einbettung-karte.geladen iframe { max-width: 100%; }
+.video-container.geladen iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+
+/* --- Angekuendigter Termin-Button (Woerth/Germersheim, DECISIONS D5) --- */
+.termin-angekuendigt { cursor: default; }
+/* wie .termin-button a im Original: Text im Kreis waagrecht und senkrecht mittig */
+.termin-angekuendigt > span { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center; }
+.termin-angekuendigt h3 { text-align: center; line-height: 1.25; }
+
+/* --- Ebenen: Standortauswahl, Termin-Knopf, Menue und Menue-Symbol liegen alle in #logoMenuBar
+   (Bootstrap z-index 1030, damit ueber den "Neu!"-Fenstern mit 1000). Die Standortauswahl #NavBar
+   hatte keine Ebene und wurde beim Scrollen vom Termin-Knopf (spaeter im HTML) ueberdeckt.
+   Reihenfolge jetzt: Knopf (0) < Standortauswahl (5) < offenes Menue (9) < Menue-Symbol (11). --- */
+#NavBar { z-index: 5; }
+/* "Neu!"-Fenster ueber dem Termin-Knopf (1040 > 1030); sie verschwinden beim Scrollen und beim
+   Oeffnen des Menues, damit Menue und Standortauswahl frei liegen (ohne JS: Menue per :target) */
+body:has(#menue:target) .popup-container { visibility: hidden; }
+
+/* --- "Neu!"-Fenster blenden beim Scrollen langsam aus (Klasse setzt site.js) --- */
+.popup-container { transition: opacity 1s ease, visibility 0s linear 1s; }
+.hinweise-ausgeblendet .popup-container { opacity: 0; visibility: hidden; }
+
+/* --- Fokus sichtbar (Tastatur) --- */
+a:focus-visible, button:focus-visible, label:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+
+/* --- Hinweis-Popups ("Neu!"): Stil aus dem Original-Modul (dort Inline-<style>, IDs -> Klassen) --- */
+.hinweis-titel { padding-top: 15px; text-align: center; padding-bottom: 30px; }
+.popup-container { position: fixed; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;
+  top: 0; left: 0; flex-direction: column; pointer-events: none; z-index: 1040; }
+.popup-window-multi { width: 100%; max-width: 580px; max-height: 400px; background-color: #fff; border-radius: 15px;
+  overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+  margin-bottom: 30px; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,.5); z-index: 1000; pointer-events: all; }
+#bettinger .popup-window-multi h3 { margin-bottom: 15px; }
+.close-popup { position: absolute; top: 10px; right: 10px; background: #ff6f15; color: #fff; border: none; width: 30px; height: 30px;
+  font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,.3); }
+.close-popup:hover { background: #ff4500; }
+@media (max-width: 991px) { .popup-container { top: 160px; } }
+
+/* --- Blaetter-Pfeile unter den Leisten (ersetzt .slick-prev/.slick-next, per site.js eingefuegt) --- */
+.leiste-pfeile { display: flex; gap: 30px; margin: -20px 0 20px; }
+.leiste-pfeile button { background: none; border: 0; padding: 8px 0; cursor: pointer; }
+.leiste-pfeile img { width: 45px; height: 5px; display: block; }
+.leiste-pfeile .zurueck img { transform: rotate(180deg); }
+.fullscreenslider .leiste-pfeile { margin: 0; }
+.js .slickfull.bildleiste, .js .news-leiste, .js .slickinner, .js .slickinnerinner, .js .slickinnerinnertext { scrollbar-width: none; }
+
+/* ===== Ergaenzungen fuer die Wix-Uebernahme Neureut (DECISIONS D14). Nur neue Klassen: Die Seiten der
+   anderen Standorte verwenden sie nicht und bleiben unveraendert. ===== */
+
+/* --- Hervorhebungen im Text: Akzentfarbe des Standorts (Orange; im Farbschema Neureut Tuerkis) und Signalrot --- */
+#bettinger .akzent { color: #ff6f15; }
+#bettinger .signal, #bettinger h1.signal { color: #e21c21; }
+#bettinger h3.akzent { margin-top: 0; margin-bottom: 0; }
+
+/* --- Ruecksprung "zurück" ueber der Ueberschrift --- */
+#bettinger p.zurueck { margin-bottom: 30px !important; font-size: 15px; }
+#bettinger p.zurueck a::before { content: "\2190\00a0"; }
+
+/* --- Baustein "karten": Optik der Team-Karten; Bild und Titel verweisen auf das Ziel --- */
+.karten .card .card-body h2 a { color: inherit; text-decoration: none; }
+.karten .card .card-body h2 a:hover, .karten .card .card-body h2 a:focus { text-decoration: underline; }
+.karten .card .card-body { margin-bottom: 0; }
+#bettinger .karten p.karten-verweis { margin-top: 15px !important; }
+.karten .cardinner > a { display: block; }
+#bettinger .karten .einfach > h1 { margin-bottom: 30px; }
+/* ab 1200 px ruecken die Karten 15 px nach links aus der Spalte; die Ueberschrift folgt ihnen (buendig mit dem Seitentitel) */
+@media (min-width: 1200px) { #bettinger .karten .einfach > h1 { margin-left: -15px; } }
+
+/* --- Baustein "verweisliste": eine Zeile je Verweis, Linie wie beim Akkordeon --- */
+.verweisliste a.verweis { display: flex; align-items: center; justify-content: space-between; gap: 30px;
+  padding: 28px 50px; border-bottom: 1px solid #707070; text-decoration: none; }
+.verweisliste a.verweis:first-child { border-top: 1px solid #707070; }
+#bettinger .verweisliste a.verweis h2 { margin: 0; font-size: 23px; line-height: 1.3; }
+.verweisliste a.verweis img { flex: 0 0 45px; width: 45px; height: 5px; transition: transform .2s ease; }
+.verweisliste a.verweis:hover img, .verweisliste a.verweis:focus img { transform: translateX(8px); }
+@media (max-width: 767px) { .verweisliste a.verweis { padding: 22px 20px; } }
+
+/* --- Baustein "einbettung" ueber die ganze Breite (Terminbuchung, Karte): Hinweis, Knopf und Verweis mittig im Kasten --- */
+.einbettung-rahmen { max-width: 100%; margin: 0 auto; }
+.einbettung-rahmen:not(.geladen) { display: flex; align-items: center; justify-content: center; min-height: 240px; padding: 40px 30px; text-align: center; }
+#bettinger .einbettung-rahmen .zwei-klick-hinweis { max-width: 640px; padding: 0; font-size: 16px; }
+#bettinger .einbettung-rahmen .zwei-klick-hinweis p { text-align: center; }
+#bettinger .einbettung-rahmen .einbettung-wahl { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: center; margin-top: 22px !important; }
+.einbettung-rahmen .zwei-klick-start { margin: 0; padding: 12px 28px; font-size: 16px; }
+.einbettung-rahmen .zwei-klick-hinweis a { margin-top: 0; }
+.einbettung-rahmen.geladen { background: none; }
+.einbettung-rahmen.geladen iframe { display: block; width: 100%; max-width: 100%; }
+#bettinger p.einbettung-fusszeile { text-align: center; margin-top: 10px !important; }
+/* Wo es nichts zu laden gibt, bleibt nur der Verweis, als Knopf: ohne JavaScript, und bei der samedi-Buchung
+   auf schmalen Bildschirmen (sie braucht mindestens 600 px Breite; mit den Seitenraendern erst ab 700 px Fenster) */
+/* (nur mit Verweis: ohne Verweis bliebe sonst ein leerer Kasten, dann bleibt der Hinweis stehen) */
+html:not(.js) .einbettung-rahmen.mit-verweis .zwei-klick-start, html:not(.js) .einbettung-rahmen.mit-verweis .zwei-klick-hinweis > p:first-child { display: none; }
+html:not(.js) #bettinger .einbettung-rahmen .einbettung-wahl { margin-top: 0 !important; }
+html:not(.js) #bettinger .einbettung-rahmen .einbettung-wahl a { padding: 12px 28px; background: #c94f00; color: #fff; text-decoration: none; }
+@media (max-width: 699px) {
+  .einbettung-samedi.mit-verweis .zwei-klick-start, .einbettung-samedi.mit-verweis .zwei-klick-hinweis > p:first-child { display: none; }
+  #bettinger .einbettung-samedi .einbettung-wahl { margin-top: 0 !important; }
+  #bettinger .einbettung-samedi .einbettung-wahl a { padding: 12px 28px; background: #c94f00; color: #fff; text-decoration: none; }
+}

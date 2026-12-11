@@ -1,0 +1,189 @@
+.aesthetik .header-nav .collapse {
+    background: #a3885d;
+}
+
+.aesthetik .device-menu.open {
+    background-color: #fff;
+}
+
+.aesthetik .device-menu.open span, .aesthetik .device-menu {
+    background: #a3885d;
+}
+
+#bettinger .aesthetik .fixed-sidemenu {
+    background-color: #a3885d;
+}
+
+#bettinger .aesthetik h1.orange, #bettinger .aesthetik h3.orange, #bettinger .aesthetik .col-md-6.bereich div.orange p, #bettinger .aesthetik .orange {
+    color: #a3885d
+}
+
+#bettinger .aesthetik a, #bettinger .aesthetik a p, #bettinger h1.grey, #bettinger h3.grey, .grey {
+    color: #646464;
+}
+
+.aesthetik .orange-background {
+    background-color: #a3885d;
+}
+
+.aesthetik .brown-background {
+    background-color: #A3885D;
+}
+
+.aesthetik .button:before {
+    background: #a3885d;
+}
+  
+.aesthetik .button:after {
+    border-color: transparent transparent transparent #a3885d;
+}
+
+#bettinger h1.orange, #bettinger h3.orange, #bettinger .col-md-6.bereich div.orange p, .orange, #bettinger .pic p {
+    color: #a3885d;
+}    
+
+.aesthetik .akkordeon label h2, .aesthetik .accordion h2 {
+    color: #a3885d!important;
+}
+  
+#bettinger .aesthetik .splide-split.two .splidetwo a p, #bettinger .aesthetik .splide-split.two a.popopen {
+    color: #a3885d!important;
+}
+
+.aesthetik .splidetwo .pic p{
+    color: #a3885d!important;
+}
+
+.aesthetik #yform-formular-field-30-senden {
+    border: 1px solid #a3885d;
+    color: #a3885d;
+}   
+
+.aesthetik .radio input + i:after, .aesthetik .checkbox input + i:after {
+    background: #a3885d;
+}
+
+.footercon {
+	background: #a3885d;
+}
+
+#bettinger a.popopen.vorschau, #bettinger a.popopen.popup {
+    background-image: url(/hautaerzte-muehlacker/media/bet_plus_grafik_braun.svg);
+}
+
+.splide__arrow {
+    background-image: url(/hautaerzte-muehlacker/media/bet_pfeil_grafik_grau.svg)!important;
+}
+
+#bettinger .fixed-sidemenu {
+	background-color: #A3885D;
+}
+
+.card .card-body h2 {
+	color: #A3885D!important;
+}
+
+.bet-pfeil {
+	background: url(/hautaerzte-muehlacker/media/bet_pfeil_grafik_braun.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.slick-next {
+	left: 70px;
+	background: url(/hautaerzte-muehlacker/media/bet_pfeil_grafik_braun.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.slick-prev {
+	background: url(/hautaerzte-muehlacker/media/bet_pfeil_grafik_braun.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+	transform: rotate(180deg);
+}
+
+#bettinger a, #bettinger a p {
+    color: #A3885D;
+}
+
+li::marker {
+    color: #A3885D;
+}
+
+
+.aesthetikfooter .footercon .footerlogo {
+    background-image: url('/hautaerzte-muehlacker/media/bet_aesthetik-weiss.svg');
+}
+.nav .kompetenz .button-dropdown:first-of-type {
+    display: none;
+}
+
+
+
+*[style="color: rgb(255, 95, 22);"] {
+  color: rgb(163, 136, 93)!important;
+}
+
+
+.terminbuchung {
+    position: fixed;
+    right: 50px;
+    bottom: 30px;
+    color: white !important;
+    background: #A3885D;
+    padding: 20px 30px;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    font-family: 'Roboto Slab', serif !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+.terminbuchung img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    object-position: center;
+    margin-left: 20px;
+}
+.terminbuchung:hover, .terminbuchung:focus {
+    color: white !important;
+}
+
+
+@media(max-width: 992px) {
+    .flexhead {
+    align-items: flex-end;
+}
+}
+
+@media(max-width: 767px) {
+    .navbar-brand {
+        width: 100%;
+        text-align: center;
+    }
+    .terminbuchung {
+        right: 30px;
+    }
+}
+@media (max-width: 556px){
+.mtb {
+    margin-top: 100px!important;
+}
+
+    .terminbuchung {
+        right: 15px;
+        bottom: 15px;
+        padding: 15px;
+    }
+    .terminbuchung span {
+        display: none;
+    }
+    .terminbuchung img {
+        margin-left: 0px;
+        width: 25px;
+        height: 25px;
+    }
+
+}
+
+
